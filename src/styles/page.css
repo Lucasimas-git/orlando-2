@@ -685,7 +685,7 @@ body[data-brand] {
 .chip[aria-pressed="true"] {
   background: var(--pg-accent);
   border-color: var(--pg-accent);
-  color: #fff3df;
+  color: #2a0f08;
 }
 
 /* ==========================================================================
