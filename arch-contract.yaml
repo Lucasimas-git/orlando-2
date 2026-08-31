@@ -1,0 +1,22 @@
+version: 1
+project:
+  name: franguinn-hamburguinn-site
+
+layers:
+  - name: bootstrap
+    match: [src/js/main.js]
+  - name: features
+    match:
+      - src/js/burger-stack.js
+      - src/js/media.js
+      - src/js/menu.js
+      - src/js/motion.js
+      - src/js/navigation.js
+      - src/js/observability.js
+  - name: configuration
+    match: [src/js/config.js]
+
+ruleset:
+  bootstrap: { mayDependOn: [features, configuration] }
+  features: { mayDependOn: [configuration] }
+  configuration: { mayDependOn: [] }
