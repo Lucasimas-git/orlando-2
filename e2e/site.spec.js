@@ -27,7 +27,8 @@ for (const route of routes) {
     await expect(page.getByRole('heading', { level: 1, name: route.heading })).toBeVisible();
     await expect(page.locator('main')).toBeVisible();
 
-const stylesheet = page.locator('link[rel="stylesheet"][href*="/assets/"]').first();    await expect(stylesheet).toHaveAttribute('href', /\/orlando-2\/assets\/.+\.css$/);
+    const stylesheet = page.locator('link[rel="stylesheet"][href*="/assets/"]').first();
+    await expect(stylesheet).toHaveAttribute('href', /\/orlando-2\/assets\/.+\.css$/);
     expect(await page.locator('body').evaluate((element) => getComputedStyle(element).margin)).toBe('0px');
     expect(failedResources).toEqual([]);
 
